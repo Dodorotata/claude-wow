@@ -138,6 +138,8 @@ handoffs/done/
 decisions.md
 ```
 
+`/wow:init` asks whether to commit `.claude/wow/` or gitignore it.
+
 Project `CLAUDE.md` supplies: ticket system (GitHub / GitLab / Jira), architecture map, test/validation commands, UI tokens and worst-case content.
 
 ## Distribution

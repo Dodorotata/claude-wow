@@ -30,24 +30,24 @@ The work SSH key belongs to another GitHub account, so each machine needs its ow
    ```bash
    uv tool install "graphifyy[mcp]"
    ```
-6. In Claude Code:
-   ```
-   /plugin marketplace add git@github-dodorotata:Dodorotata/claude-wow.git
-   /plugin install wow@claude-wow
+6. Install. Pick a scope: `user` (all your repos), or for one repo only, run inside it with `local` (just you) or `project` (committed, everyone).
+   ```bash
+   claude plugin marketplace add --scope user git@github-dodorotata:Dodorotata/claude-wow.git
+   claude plugin install --scope user wow@claude-wow
    ```
    Optional add-ons (see `RADAR.md`):
+   ```bash
+   claude plugin install --scope user wow-context7@claude-wow
+   claude plugin install --scope user wow-graphify@claude-wow
    ```
-   /plugin install wow-context7@claude-wow
-   /plugin install wow-graphify@claude-wow
-   ```
-7. Clean up duplicates once wow works:
-   - Delete `~/.claude/rules/*.md` (wow injects the same rules).
-   - Delete `~/.claude/skills/doc-update` and `~/.claude/skills/implement` (replaced by `/wow:doc-update`, `/wow:implement`).
-   - With `wow-context7`: `claude mcp remove context7 -s user`.
 
 ## In each project
 
-Run `/wow:init` once. For larger repos also `/wow:graph`.
+1. `/wow:help` for an overview of commands.
+2. `/wow:init` once.
+3. Larger repos: `/wow:graph`. Its optional hook steps can be skipped for small repos.
+
+With `wow-graphify`, the graphify MCP server shows as failed until `/wow:graph` has built `graphify-out/graph.json`. Restart the session after the first build.
 
 ## Changing the workflow
 

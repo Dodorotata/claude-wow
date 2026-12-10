@@ -15,7 +15,7 @@
 
 - Never push. The user pushes.
 - Never commit on the default branch; use a feature branch.
-- Commit subject starts with `claude: `. Keep the Co-Authored-By trailer.
+- Commits Claude makes: subject starts with `claude: `, keep the Co-Authored-By trailer. Messages suggested for the user to commit: neither.
 
 ## Logs and docs
 

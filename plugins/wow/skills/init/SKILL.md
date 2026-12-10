@@ -34,6 +34,7 @@ Keep it short and timeless: paths and commands, no counts or descriptions that g
 
 - Create `.claude/wow/plans/` and `.claude/wow/handoffs/done/` (add `.gitkeep` files).
 - Add `graphify-out/` to `.gitignore` if not present.
+- Ask: commit `.claude/wow/` (plans, handoffs and decisions shared across machines and teammates) or add it to `.gitignore` (repo stays clean; files stay on this machine only).
 
 ## 3. Report
 
