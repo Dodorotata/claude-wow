@@ -19,7 +19,7 @@ Goal: a plan a separate session can implement without rediscovering anything, wi
   - `grill`: UI, architecture, or unclear scope. Every branch of the design, until full shared understanding.
 - Request is `#123`, `123` or a ticket URL → read the ticket with the project's ticket tool (the `Tickets:` line in `CLAUDE.md`: GitHub → `gh issue view`, GitLab → `glab issue view`, Jira → its MCP). Unknown system → ask.
 - Empty request → ask for one.
-- Read the project's `CLAUDE.md` / `AGENTS.md`: architecture, conventions, test commands, UI tokens, worst-case content.
+- Read the project's `CLAUDE.md` / `AGENTS.md`: architecture, architecture rules, conventions, test commands, UI tokens, worst-case content. No architecture rules → say so once under Risks.
 
 ## 2. Create the plan folder
 
@@ -96,4 +96,14 @@ Short and timeless: no line numbers, no verdicts.
 - No questions or finalizing before research exists.
 - No low-impact preference questions in `ask`. Layout questions are never low-impact.
 - `auto` must not hide major assumptions.
+- Stop and ask in every mode, `auto` included, when the plan:
+  - breaks an architecture rule in `CLAUDE.md`
+  - breaks a public contract (API, CLI flags, file or config formats, exports)
+  - migrates or destructively changes data
+  - touches auth, permissions, secrets or crypto
+  - adds a dependency
+  - weakens the safety net (removes or skips tests, suppresses lint/types, loosens CI)
+  - changes CI, build or deploy config
+
+  The user approves the exception (log it) or the plan changes.
 - No product code edits, branches, or version bumps here.

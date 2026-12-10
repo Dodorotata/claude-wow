@@ -15,6 +15,7 @@ Check, against the code and the request:
 - Unclear points a separate implementer would stumble on.
 - Over-complexity: anything simpler that does the job, existing code to reuse, steps outside the request.
 - Decisions taken silently that belong to the user.
+- Any of these without a logged exception (`.claude/wow/decisions.md`): breaks an architecture rule in the project's `CLAUDE.md`, breaks a public contract, migrates or destructively changes data, touches auth/permissions/secrets/crypto, adds a dependency, weakens tests/lint/types/CI, changes CI/build/deploy config.
 
 Return findings only, one line each, most important first:
 `[fix|research|decide] <problem> -> <suggested change>`

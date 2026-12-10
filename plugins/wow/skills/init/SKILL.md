@@ -25,6 +25,7 @@ Tickets: <GitHub | GitLab | Jira KEY | none>      (from git remote)
 Test: <command>                                    (from package files, Makefile, CI)
 Check: <full check command: lint, types, tests>
 Architecture: <key folders and entry points, one line each>
+Architecture rules: <constraints, e.g. "ui/ must not import db/"; or none>   (propose from the repo; the user confirms each)
 UI: <tokens and shared components path; target width; worst-case content>   (only if the project has UI)
 ```
 

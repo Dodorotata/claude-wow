@@ -15,6 +15,7 @@ Read the diff (`git diff <range>`) and the surrounding code. Look for:
 - Symptom fixes: special cases for one input, swallowed errors, weakened tests, lint/type suppressions.
 - Missing or weak tests for the changed behaviour.
 - Security issues: injection, secrets, unsafe input handling.
+- Any of these without a logged exception (`.claude/wow/decisions.md`): breaks an architecture rule in the project's `CLAUDE.md`, breaks a public contract, migrates or destructively changes data, touches auth/permissions/secrets/crypto, adds a dependency, weakens tests/lint/types/CI, changes CI/build/deploy config.
 
 Return findings only, one line each, most severe first:
 `<path>:<line>: [high|medium|low] <problem> -> <fix>`

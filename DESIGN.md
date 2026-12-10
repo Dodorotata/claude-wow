@@ -61,7 +61,7 @@ Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-r
 **Quick fix:** ask in chat → fix → test → optional `/code-review low`.
 
 **`/wow:plan`**
-1. Mode: `auto` (no questions, log assumptions), `ask` (only questions that change scope/UX/architecture), `grill` (every branch until full agreement). No mode → propose one with reason.
+1. Mode: `auto` (no questions, log assumptions), `ask` (only questions that change scope/UX/architecture), `grill` (every branch until full agreement). No mode → propose one with reason. Stops for me in every mode (exception logged, or plan changed) when the plan breaks an architecture rule from `CLAUDE.md` or a public contract, migrates or destroys data, touches auth/secrets/crypto, adds a dependency, weakens tests/lint/types/CI, or changes CI/build/deploy config. Reviewer agents check the same list.
 2. Input text, or ticket ref/URL → read via the project's ticket tool.
 3. Outline `plan.md` (`status: research-pending`).
 4. Researcher agent (background) unless trivial; wait for it before asking.
@@ -105,7 +105,7 @@ Never overwrites. Shows changes before writing.
 | Both exist | Leave `AGENTS.md`; add to `CLAUDE.md` |
 | Project has own `.claude/` skills | Report overlaps with wow flows; I decide |
 
-Fills slots from repo (ticket system from git remote, test commands from package files, architecture from folders). Unknowns become questions, not guesses. Warns if expected add-ons are missing.
+Fills slots from repo (ticket system from git remote, test commands from package files, architecture from folders, architecture rules proposed and confirmed by me). Unknowns become questions, not guesses. Warns if expected add-ons are missing.
 
 ## Add-ons
 
