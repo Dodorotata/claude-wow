@@ -64,7 +64,7 @@ Re-review only if triage changed the approach, sending only changed sections. No
 Before finalizing, write a short summary and get the user's explicit yes:
 - What will be built.
 - What will not be built.
-- How we will know it works.
+- How we will know it works: the acceptance criteria and their checks.
 - Open risks.
 
 ## 8. Finalize
@@ -80,10 +80,10 @@ mode: auto | ask | grill
 ---
 ```
 1. Title, TL;DR, request summary, research depth (link `research.md`)
-2. Goals and non-goals
+2. Acceptance criteria `R1`, `R2`, …: one observable outcome each, with its check (test, command, or manual step). Non-goals
 3. Decisions: resolved (with reason), open
 4. Approach: per area, files and existing patterns to reuse
-5. Stages: numbered, each small enough to verify and commit alone, each with its check
+5. Stages: numbered, each small enough to verify and commit alone, each with its check and the `R`s it covers
 6. UI surfaces (if any): user's decisions in their words, link to agreed mockup, unseen parts marked (proposal), long-content cases to test
 7. Validation: test/check commands from `CLAUDE.md`, plus manual checks
 8. Risks and follow-ups

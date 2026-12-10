@@ -11,7 +11,7 @@ You get: the user's original request, the plan path, and the git range to review
 
 Read the diff (`git diff <range>`) and the surrounding code. Look for:
 - Bugs: wrong logic, missed edge cases, error paths, races, resource leaks.
-- Mismatch with the plan or the request: missing parts, extra scope.
+- Mismatch with the plan or the request: missing parts, extra scope. Go through the plan's acceptance criteria (`R1`, `R2`, …): report each one without a passing test or evidence, and code that serves none.
 - Symptom fixes: special cases for one input, swallowed errors, weakened tests, lint/type suppressions.
 - Missing or weak tests for the changed behaviour.
 - Security issues: injection, secrets, unsafe input handling.

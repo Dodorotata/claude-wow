@@ -69,7 +69,7 @@ Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-r
 5. Questions one at a time: options, pros/cons, recommendation.
 6. Layout change → `/wow:ui` mockup, agreed before continuing.
 7. Ask whether to run plan-reviewer. Triage: factual errors fixed directly; decisions go to me. Max one re-review.
-8. Shared-understanding summary: what is built, what is not, how we know it works, risks. My explicit yes → `status: ready`, decisions logged. Then `/clear` before `/wow:implement`.
+8. Shared-understanding summary: what is built, what is not, how we know it works, risks. Goals are acceptance criteria `R1`, `R2`, … each with a check; stages name the `R`s they cover; both reviewers check them. My explicit yes → `status: ready`, decisions logged. Then `/clear` before `/wow:implement`.
 
 **`/wow:implement`**
 1. Feature branch.

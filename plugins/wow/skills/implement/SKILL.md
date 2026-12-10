@@ -52,7 +52,7 @@ Follow `/wow:doc-update` for the branch's commits. Also update the project's `CL
 - Set plan `status: done`.
 - Give the user, short:
   - TL;DR of what was built.
-  - How to test and verify it themselves: steps and expected results.
+  - How to test and verify it themselves: steps and expected results, per acceptance criterion.
   - PR title and description (what, why, how tested, `Closes #N` if from a ticket), each in a code block.
   - Reminder: `git reset --soft <base>` to review everything as one change.
 - Run `/wow:session-end`.

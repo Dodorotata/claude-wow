@@ -13,6 +13,7 @@ Check, against the code and the request:
 - Factual errors: wrong file, function, or behaviour claims.
 - Gaps: request parts not covered, missing validation, missing edge cases, missing docs/test steps.
 - Unclear points a separate implementer would stumble on.
+- Acceptance criteria (`R1`, `R2`, …): vague, without a check, not covered by any stage, or a request part with no criterion.
 - Over-complexity: anything simpler that does the job, existing code to reuse, steps outside the request.
 - Decisions taken silently that belong to the user.
 - Any of these without a logged exception (`.claude/wow/decisions.md`): breaks an architecture rule in the project's `CLAUDE.md`, breaks a public contract, migrates or destructively changes data, touches auth/permissions/secrets/crypto, adds a dependency, weakens tests/lint/types/CI, changes CI/build/deploy config.
