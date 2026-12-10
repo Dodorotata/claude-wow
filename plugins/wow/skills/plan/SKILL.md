@@ -69,7 +69,7 @@ Before finalizing, write a short summary and get the user's explicit yes:
 
 ## 8. Finalize
 
-`status: ready` only after research, clarification, UI agreement, review (or its skip), and the user's yes. Append each decision to `.claude/wow/decisions.md` in the `/wow:decision-log` format. Tell the user: implement with `/wow:implement <plan folder>`.
+`status: ready` only after research, clarification, UI agreement, review (or its skip), and the user's yes. Append each decision to `.claude/wow/decisions.md` in the `/wow:decision-log` format. Tell the user: run `/clear`, then `/wow:implement <plan folder>` (a fresh context builds from the plan alone).
 
 ## plan.md format
 

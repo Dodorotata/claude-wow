@@ -1,5 +1,7 @@
 # wow rules
 
+A running wow skill's own steps (such as proposing a next step) override the conversation rules.
+
 ## Writing
 
 - TL;DR first in everything written: chat, tickets, markdown, docstrings, commit messages. Main point in one or two lines; details only if needed.

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## 1. Read the current list
 
-`RADAR.md` from the user's claude-wow clone (default `~/own_projects/claude-wow`; ask if not found), else from `~/.claude/plugins/marketplaces/claude-wow/RADAR.md` (read-only).
+`RADAR.md` from the user's claude-wow clone: the current repo if it is one, else ask for its path. No clone → read `~/.claude/plugins/marketplaces/claude-wow/RADAR.md` (read-only).
 
 ## 2. Search
 

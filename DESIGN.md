@@ -19,7 +19,7 @@ claude-wow/
   plugins/wow/                        core
     .claude-plugin/plugin.json        bump version on every release
     hooks/                            session-start: injects rules/, radar reminder
-    rules/                            conversation.md, coding.md
+    rules/                            conversation.md, coding.md, wow.md
     skills/<name>/SKILL.md
     agents/<name>.md
   plugins/wow-context7/               add-on: .mcp.json only
@@ -31,9 +31,10 @@ claude-wow/
 
 ## Rules (injected every session by hook)
 
-- From `~/.claude/rules/`: conversation-guidelines, coding-guidelines.
+- From `plugins/wow/rules/`: conversation, coding, wow. A running wow skill's steps override the conversation rules.
+- Rules every session start; radar and duplicate reminders only on startup, not on resume, clear or compact.
 - TL;DR first everywhere: chat, tickets, markdown, docstrings, commits. Docstrings one line unless needed.
-- Never push. Enforced by a PreToolUse hook in the plugin.
+- Never push. Enforced by a PreToolUse hook in the plugin: blocks `git push`, `gh pr create`, `gh repo sync`; blocks when the hook itself fails.
 - Commits: subject prefix `claude: `, Co-Authored-By trailer, feature branch, never main.
 - Logs and docs: very short, timeless. Record decision + reason, never verdicts ("best"). No line numbers, counts, "currently". Logs are dated history, never edited; reversal = new entry "Replaces <date>". Docs describe current state.
 
@@ -68,12 +69,12 @@ Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-r
 5. Questions one at a time: options, pros/cons, recommendation.
 6. Layout change → `/wow:ui` mockup, agreed before continuing.
 7. Ask whether to run plan-reviewer. Triage: factual errors fixed directly; decisions go to me. Max one re-review.
-8. Shared-understanding summary: what is built, what is not, how we know it works, risks. My explicit yes → `status: ready`, decisions logged.
+8. Shared-understanding summary: what is built, what is not, how we know it works, risks. My explicit yes → `status: ready`, decisions logged. Then `/clear` before `/wow:implement`.
 
 **`/wow:implement`**
 1. Feature branch.
 2. Per stage: `implementer` builds → main session runs check (failure → root cause → cause + fix back to implementer) → commit automatically.
-3. Review: `/code-review` always; `code-reviewer` (Sonnet) too for `ask`/`grill` plans. Main session triages all findings: fix, ask me, or reject with reason. Then `/simplify`.
+3. Review: `/code-review medium` always; `code-reviewer` (Sonnet) too for `ask`/`grill` plans. Main session triages all findings: fix, ask me, or reject with reason. Then `/simplify`.
 4. Docs sync: README, project docs, `CLAUDE.md`, plan status (`/doc-update`).
 5. Test/verify steps for me.
 6. `/wow:session-end` check. No push.

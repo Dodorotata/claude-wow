@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/block-push.py\""
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/block-push.py\" || exit 2"
           }
         ]
       }

@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Injects wow rules into the session and reminds about /wow:radar when due.
+# Injects wow rules into the session; on startup only, reminds about /wow:radar and duplicates.
 root="${CLAUDE_PLUGIN_ROOT:-$(dirname "$0")/..}"
+source=$(python3 -c 'import json, sys; print(json.load(sys.stdin).get("source", ""))' 2>/dev/null)
 
 echo "# Rules from the wow plugin (always apply)"
 for f in "$root"/rules/*.md; do
   echo
   cat "$f"
 done
+
+# Resume, clear and compact re-inject the rules but not the reminders.
+[ -n "$source" ] && [ "$source" != startup ] && exit 0
 
 stamp="$HOME/.claude/wow/radar-last-checked"
 if [ ! -f "$stamp" ] || [ -n "$(find "$stamp" -mtime +30 2>/dev/null)" ]; then

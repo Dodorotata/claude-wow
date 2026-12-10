@@ -11,7 +11,8 @@ You get: the plan path, the stage to implement, the repo's rules (test and check
 Do:
 1. Read the plan and the code the stage touches. Follow the repo's conventions and existing patterns.
 2. Implement only this stage. Minimum code; no extra features or refactors.
-3. Run the narrowest relevant tests while working, then the full check for the stage.
+3. Bug fixes and new logic: write the failing test first, from the plan's checks, then the code. Skip for UI, config and glue.
+4. Run the narrowest relevant tests while working, then the full check for the stage.
 
 Fix causes, not symptoms: no special case for one input, no swallowed exception, no lint or type suppression, no weakened or rewritten test to make it pass. If a proper fix seems out of reach, stop and report instead of working around it.
 
