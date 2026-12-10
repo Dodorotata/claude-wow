@@ -1,0 +1,26 @@
+{
+  "name": "claude-wow",
+  "owner": {
+    "name": "Dodorotata"
+  },
+  "metadata": {
+    "description": "Personal Claude Code way of working: core workflow plugin plus optional add-ons."
+  },
+  "plugins": [
+    {
+      "name": "wow",
+      "source": "./plugins/wow",
+      "description": "Rules, plan/implement/review flows, handoffs, decision log, tickets."
+    },
+    {
+      "name": "wow-context7",
+      "source": "./plugins/wow-context7",
+      "description": "Add-on: context7 MCP for current library docs."
+    },
+    {
+      "name": "wow-graphify",
+      "source": "./plugins/wow-graphify",
+      "description": "Add-on: graphify MCP for querying a project's code graph."
+    }
+  ]
+}

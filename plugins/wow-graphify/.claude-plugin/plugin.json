@@ -1,0 +1,8 @@
+{
+  "name": "wow-graphify",
+  "version": "0.1.0",
+  "description": "graphify MCP for querying the current project's code graph. Needs: uv tool install \"graphifyy[mcp]\".",
+  "author": {
+    "name": "Dodorotata"
+  }
+}
