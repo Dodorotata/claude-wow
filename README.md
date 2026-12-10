@@ -60,7 +60,12 @@ With `wow-graphify`, the graphify MCP server shows as failed until `/wow:graph` 
    claude plugin validate ~/own_projects/claude-wow
    ```
 3. Bump `version` in the changed plugin's `.claude-plugin/plugin.json`, commit, push.
-4. On each machine: `/plugin marketplace update claude-wow`, then start a new session.
+4. On each machine, update and start a new session:
+   ```bash
+   claude plugin marketplace update claude-wow
+   claude plugin update wow@claude-wow
+   ```
+   Check the installed version with `claude plugin list`.
 
 ## Clone for editing
 
