@@ -1,6 +1,6 @@
 ---
 name: session-end
-description: Check for unfinished work before a session is closed. Run as /wow:session-end; also the last step of /wow:implement.
+description: Check for unfinished work before a session is closed. Run as /wow:session-end.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Check, without changing anything:
 | Unfinished plan | plan worked on this session: stages not done |
 | Open questions | asked this session, never answered |
 | Unlogged decisions | made this session, not in `.claude/wow/decisions.md` |
-| Stale docs | code this session changed, docs not updated |
+| Stale docs | `/wow:doc-update` on this session's changes |
 | Running work | background agents, tasks, servers started this session |
 | Leftovers | temp files, debug prints, TODOs added this session |
 

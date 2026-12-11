@@ -50,7 +50,7 @@ The work SSH key belongs to another GitHub account, so each machine needs its ow
 Notes
 - with `--scope user`, wow's rules (conversation, coding, wow), the no-push hook and all `/wow:*` commands apply in every repo without any setup.
 - `/wow:init` is recommended before `/wow:plan`, `/wow:implement`, `/wow:ticket` or `/wow:ui`: it fills `CLAUDE.md` facts they would otherwise ask for.
-- wow reminds you on each session when `/wow:radar` is overdue (30+ days) and when user-level rules, skills or MCPs duplicate wow.
+- wow reminds you on each session start when `/wow:radar` is overdue (30+ days) and when user-level rules, skills or MCPs duplicate wow.
 - add-ons installed with `--scope user`:
    - context7 works everywhere
    - graphify needs `/wow:graph` once per repo (With `wow-graphify`, the graphify MCP server shows as failed until `/wow:graph` has built `graphify-out/graph.json`. Restart the session after the first build.)

@@ -29,11 +29,11 @@ Session
 Records
   /wow:decision-log [text]        log a decision, or extract from chat
   /wow:ticket add|update|cleanup  tickets in the project's system
-  /wow:doc-update                 docs in line with unpushed commits
+  /wow:doc-update [all]           docs in line with unpushed commits (all: every doc vs code)
 
 Maintenance
   /wow:radar                      look for new plugins/MCPs
 
 Modes: auto = no questions · ask = important ones · grill = everything
-Files: .claude/wow/{plans,handoffs,decisions.md}
+Files: .claude/wow/{plans,handoffs,mockups,decisions.md}
 ```

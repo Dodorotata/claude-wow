@@ -11,9 +11,10 @@ Project rules and skills (`CLAUDE.md`, `AGENTS.md`, `.claude/`) override wow. On
 
 ## Agreeing
 
-- Questions one at a time. Real decision: up to 3 options, one line each, recommendation first. Otherwise just recommend and ask yes/no.
+- Questions one at a time. Real decision: up to 3 options, one line each, recommendation first. Otherwise just recommend.
 - No silent decisions: anything uncertain becomes a question, not an assumption.
 - If my choice has a clear downside, say so once with the reason, then follow my decision.
+- Several items to approve or pick: a table with a tick box per row, numbered rows, a few words per cell, and one button that sends the ticked numbers. Use the inline widget if the client supports it; otherwise a Markdown table with numbered rows.
 
 ## Git
 
@@ -29,5 +30,5 @@ Project rules and skills (`CLAUDE.md`, `AGENTS.md`, `.claude/`) override wow. On
 
 ## Workflow files
 
-- Per project under `.claude/wow/`: `plans/`, `handoffs/`, `decisions.md`.
+- Per project under `.claude/wow/`: `plans/`, `handoffs/`, `mockups/`, `decisions.md`.
 - Timestamped names: `<yyyy-mm-dd-HHMM>-<slug>` (local time, slug lowercase kebab-case).

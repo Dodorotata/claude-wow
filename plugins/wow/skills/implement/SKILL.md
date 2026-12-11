@@ -55,5 +55,4 @@ Follow `/wow:doc-update` for the branch's commits. Also update the project's `CL
   - How to test and verify it themselves: steps and expected results, per acceptance criterion.
   - PR title and description (what, why, how tested, `Closes #N` if from a ticket), each in a code block.
   - Reminder: `git reset --soft <base>` to review everything as one change.
-- Run `/wow:session-end`.
 - Say it is ready to push. Never push.

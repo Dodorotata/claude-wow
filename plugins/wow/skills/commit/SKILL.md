@@ -9,7 +9,7 @@ The only place commit steps live. Never push.
 
 ## 1. Check
 
-- **Docs:** list doc lines the changes made stale, each with a proposed fix. Fix only on the user's yes.
+- **Docs:** run `/wow:doc-update` on the change being committed.
 - **Version:** repo `CLAUDE.md` has a version rule → check the bump is in the change; missing → propose the version.
 - **Branch:** on the default branch → propose a feature branch name. Never commit there.
 

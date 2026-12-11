@@ -18,12 +18,12 @@ claude-wow/
   .claude-plugin/marketplace.json     marketplace name: claude-wow; lists all plugins
   plugins/wow/                        core
     .claude-plugin/plugin.json        bump version on every release
-    hooks/                            session-start: injects rules/, radar reminder
+    hooks/                            session-start: rules + startup reminders; block-push: blocks push
     rules/                            conversation.md, coding.md, wow.md
     skills/<name>/SKILL.md
     agents/<name>.md
   plugins/wow-context7/               add-on: .mcp.json only
-  plugins/wow-graphify/               add-on: .mcp.json only
+  plugins/wow-graphify/               add-on: .mcp.json, bin/graphify-mcp.sh
   CLAUDE.md                           instructions for Claude in this repo: version bumps
   README.md                           machine setup, release steps
   DESIGN.md                           this file
@@ -37,6 +37,7 @@ claude-wow/
 - TL;DR first everywhere: chat, tickets, markdown, docstrings, commits. Docstrings one line unless needed.
 - Never push. Enforced by a PreToolUse hook in the plugin: blocks `git push`, `gh pr create`, `gh repo sync`; blocks when the hook itself fails.
 - Commits: all go through `/wow:commit` (stale-doc flags, version check, feature branch, message format).
+- Stale docs: only `/wow:doc-update` finds them (changed names and the topics of changed rules, grepped across all docs). Inside `/wow:implement` it fixes directly; otherwise it proposes fixes and edits on my yes.
 - Logs and docs: very short, timeless. Record decision + reason, never verdicts ("best"). No line numbers, counts, "currently". Logs are dated history, never edited; reversal = new entry "Replaces <date>". Docs describe current state.
 
 ## Commands
@@ -57,7 +58,25 @@ claude-wow/
 | `/wow:graph` | Set up or refresh graphify for current project |
 | `/wow:radar` | Search for new plugins/MCPs, compare with `RADAR.md`, propose additions |
 
-Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-review`, `/simplify`.
+Also `/wow:doc-update [all]`: docs vs unpushed commits; `all` checks every doc against the code. Built-ins used: `/code-review`, `/simplify`.
+
+## How skills connect
+
+```
+I run:  /wow:plan → /clear → /wow:implement → /wow:session-end → if open items: /wow:handoff → next session: /wow:pickup
+```
+
+- Runs by itself inside `/wow:plan`: `researcher` agent → questions to me → `/wow:ui` mockup if layout → `plan-reviewer` agent → my yes → decisions logged.
+- Runs by itself inside `/wow:implement`: per stage `implementer` agent → check → `/wow:commit`; then `/code-review` (+ `code-reviewer` agent), `/simplify`, `/wow:doc-update`, hand over.
+
+Who runs `/wow:doc-update`, and on what:
+
+| Called by | Scope |
+|---|---|
+| `/wow:commit` | the change being committed |
+| `/wow:session-end` | this session's changes |
+| `/wow:implement` | the branch's commits |
+| me | unpushed commits; `all`: every doc |
 
 ## Flows
 
@@ -77,9 +96,8 @@ Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-r
 1. Feature branch.
 2. Per stage: `implementer` builds → main session runs check (failure → root cause → cause + fix back to implementer) → commit via `/wow:commit`, without asking.
 3. Review: `/code-review medium` always; `code-reviewer` (Sonnet) too for `ask`/`grill` plans. Main session triages all findings: fix, ask me, or reject with reason. Then `/simplify`.
-4. Docs sync: README, project docs, `CLAUDE.md`, plan status (`/doc-update`).
-5. Test/verify steps for me.
-6. `/wow:session-end` check. No push.
+4. Docs sync: README, project docs, `CLAUDE.md` (`/wow:doc-update`).
+5. Test/verify steps for me. No push.
 
 **`/wow:session-end`:** this session only. Checks files this session edited but did not commit (git only if available), unfinished plan steps, open questions, unlogged decisions, stale docs, running background work, leftovers (temp files, debug code, added TODOs). Output: done / not done. Per open item: fix now, hand off, or ignore. Offers `/wow:handoff` if anything is open.
 
@@ -89,7 +107,7 @@ Main session starts all subagents. Main session plans, judges, runs checks, find
 
 | Agent | Model | Tools | Gets |
 |---|---|---|---|
-| `researcher` | opus | read, search, web, context7; no edit | request, components, `research.md` path |
+| `researcher` | opus | read, search, web, context7; writes only `research.md` | request, components, `research.md` path |
 | `plan-reviewer` | sonnet | read-only, fresh context | only my original request + plan/research paths; not main session's reasoning |
 | `implementer` | sonnet | all; no commit | plan path, stage, repo rules, root cause + fix on retries |
 | `code-reviewer` | sonnet | read-only, fresh context | diff, plan, my original request; not main session's reasoning |
@@ -138,6 +156,7 @@ In each project, under `.claude/wow/`:
 plans/<yyyy-mm-dd-HHMM>-<slug>/   plan.md, research.md, mockup-*.html
 handoffs/<yyyy-mm-dd-HHMM>-<slug>.md
 handoffs/done/
+mockups/<yyyy-mm-dd-HHMM>-<name>.html   /wow:ui mockups without a plan
 decisions.md
 ```
 
@@ -150,17 +169,14 @@ Project `CLAUDE.md` supplies: ticket system (GitHub / GitLab / Jira), architectu
 - Private repo `Dodorotata/claude-wow`, SSH alias `github-dodorotata` per machine (see README).
 - Installed plugin always comes from GitHub, on every machine.
 - Local testing: `claude --plugin-dir <repo>/plugins/wow`.
-- Release: bump version → commit → I push → `/plugin marketplace update claude-wow` per machine.
+- Release: bump version → commit → I push → per machine `claude plugin marketplace update claude-wow` + `claude plugin update wow@claude-wow`.
 
-## After install (reminders)
+## After install
 
-- Delete `~/.claude/rules/*.md` once plugin rules are tested; otherwise rules load twice.
-- Delete `~/.claude/skills/doc-update` and `~/.claude/skills/implement`; replaced by `/wow:doc-update` and `/wow:implement`.
-- After installing `wow-context7`: remove standalone server (`claude mcp remove context7 -s user`) and old plugin in AI-Factory (`claude plugin uninstall context7@claude-plugins-official`, run there).
+The session-start hook flags user-level rules, skills and MCPs that duplicate wow.
 
 ## Later / not included
 
 - Large-file reader (Spotify shunt idea): hook nudges, Sonnet agent reads. Add only if re-reading persists with graphify.
 - Bug, refactor, spike flows: not defined; use chat or `/wow:plan`.
 - Skipped: see `RADAR.md`.
-- Rename local folder `claude_wow` → `claude-wow` at a session break.
