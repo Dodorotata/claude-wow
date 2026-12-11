@@ -47,28 +47,51 @@ The work SSH key belongs to another GitHub account, so each machine needs its ow
 2. `/wow:init` once.
 3. Larger repos: `/wow:graph`. Its optional hook steps can be skipped for small repos.
 
-With `wow-graphify`, the graphify MCP server shows as failed until `/wow:graph` has built `graphify-out/graph.json`. Restart the session after the first build.
+Notes
+- with `--scope user`, wow's rules (conversation, coding, wow), the no-push hook and all `/wow:*` commands apply in every repo without any setup.
+- `/wow:init` is recommended before `/wow:plan`, `/wow:implement`, `/wow:ticket` or `/wow:ui`: it fills `CLAUDE.md` facts they would otherwise ask for.
+- wow reminds you on each session when `/wow:radar` is overdue (30+ days) and when user-level rules, skills or MCPs duplicate wow.
+- add-ons installed with `--scope user`:
+   - context7 works everywhere
+   - graphify needs `/wow:graph` once per repo (With `wow-graphify`, the graphify MCP server shows as failed until `/wow:graph` has built `graphify-out/graph.json`. Restart the session after the first build.)
 
-## Changing the workflow
+### Project-specific rules, skills, hooks
 
-1. Edit in this repo. Test without installing:
+Keep them in the project, not in wow. Project rules and skills override wow.
+
+`/wow:init` creates `CLAUDE.md` if missing, otherwise appends a `## wow` section with the facts wow needs (tickets, tests, architecture, UI). Your own project rules go elsewhere in `CLAUDE.md`.
+
+| What | Shared with the team (commit) | Only you (gitignore) |
+|---|---|---|
+| Rules, conventions (e.g. commit format) | `CLAUDE.md` | `CLAUDE.local.md` |
+| Critical technical docs | `@docs/<file>.md` import in `CLAUDE.md` | same, in `CLAUDE.local.md` |
+| Skills | `.claude/skills/<name>/SKILL.md` | same path, added to `.gitignore` |
+| Hooks | `.claude/settings.json` | `.claude/settings.local.json` |
+
+
+## Editing claude-wow
+
+1. Clone once, then work inside the clone:
    ```bash
-   claude --plugin-dir ~/own_projects/claude-wow/plugins/wow
+   git clone git@github-dodorotata:Dodorotata/claude-wow.git
    ```
-2. Validate:
+2. Edit. Try your edits before pushing (loads wow from the clone):
    ```bash
-   claude plugin validate ~/own_projects/claude-wow
+   claude --plugin-dir plugins/wow
    ```
-3. Bump `version` in the changed plugin's `.claude-plugin/plugin.json`, commit, push.
-4. On each machine, update and start a new session:
+3. Check the plugin files are well-formed:
+   ```bash
+   claude plugin validate .
+   ```
+4. Bump `version` in the changed plugin's `.claude-plugin/plugin.json` (`/wow:commit` checks it), commit, push.
+5. On each machine, update and start a new session:
    ```bash
    claude plugin marketplace update claude-wow
+   ```
+   ```bash
    claude plugin update wow@claude-wow
    ```
-   Check the installed version with `claude plugin list`.
-
-## Clone for editing
-
-```bash
-git clone git@github-dodorotata:Dodorotata/claude-wow.git
-```
+   Check the installed version:
+   ```bash
+   claude plugin list
+   ```

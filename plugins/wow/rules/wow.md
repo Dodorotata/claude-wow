@@ -2,6 +2,8 @@
 
 A running wow skill's own steps (such as proposing a next step) override the conversation rules.
 
+Project rules and skills (`CLAUDE.md`, `AGENTS.md`, `.claude/`) override wow. On a conflict, follow the project and say so once.
+
 ## Writing
 
 - TL;DR first in everything written: chat, tickets, markdown, docstrings, commit messages. Main point in one or two lines; details only if needed.
@@ -9,15 +11,14 @@ A running wow skill's own steps (such as proposing a next step) override the con
 
 ## Agreeing
 
-- Questions one at a time. Each with options, pros/cons, and a recommendation.
+- Questions one at a time. Real decision: up to 3 options, one line each, recommendation first. Otherwise just recommend and ask yes/no.
 - No silent decisions: anything uncertain becomes a question, not an assumption.
 - If my choice has a clear downside, say so once with the reason, then follow my decision.
 
 ## Git
 
 - Never push. The user pushes.
-- Never commit on the default branch; use a feature branch.
-- Commits Claude makes: subject starts with `claude: `, keep the Co-Authored-By trailer. Messages suggested for the user to commit: neither.
+- Commits and commit suggestions go through `/wow:commit`.
 
 ## Logs and docs
 

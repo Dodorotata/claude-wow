@@ -21,6 +21,7 @@ Feature flow
   /wow:ui <what> | check <mockup> mockup before, screenshot check after
 
 Session
+  /wow:commit                     doc/version/branch checks → commit or commit line
   /wow:session-end                anything unfinished?
   /wow:handoff [slug]             save state for next session
   /wow:pickup [file]              continue from a handoff

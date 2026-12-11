@@ -9,7 +9,7 @@ TL;DR: One Claude Code plugin (`wow`) holding my rules, workflows and agents. In
 - One set of instructions per task: no overlapping plugins (superpowers, caveman, OMC removed or skipped).
 - Big workflows run only when invoked by slash command.
 - `wow` holds only wow-specific parts. General tools (MCPs etc.) are separate add-on plugins in the same marketplace: optional, usable without wow.
-- Agree before acting: questions one at a time, options with pros/cons, a recommendation, explicit yes before a plan is final.
+- Agree before acting: questions one at a time, a recommendation first, short options only for real decisions, explicit yes before a plan is final. `/wow:plan` ask/grill keep full pros/cons.
 
 ## Repo layout
 
@@ -24,6 +24,7 @@ claude-wow/
     agents/<name>.md
   plugins/wow-context7/               add-on: .mcp.json only
   plugins/wow-graphify/               add-on: .mcp.json only
+  CLAUDE.md                           instructions for Claude in this repo: version bumps
   README.md                           machine setup, release steps
   DESIGN.md                           this file
   RADAR.md                            plugins/MCPs watched: adopted / trying / skipped + reason
@@ -31,11 +32,11 @@ claude-wow/
 
 ## Rules (injected every session by hook)
 
-- From `plugins/wow/rules/`: conversation, coding, wow. A running wow skill's steps override the conversation rules.
+- From `plugins/wow/rules/`: conversation, coding, wow. A running wow skill's steps override the conversation rules. Project rules and skills override wow.
 - Rules every session start; radar and duplicate reminders only on startup, not on resume, clear or compact.
 - TL;DR first everywhere: chat, tickets, markdown, docstrings, commits. Docstrings one line unless needed.
 - Never push. Enforced by a PreToolUse hook in the plugin: blocks `git push`, `gh pr create`, `gh repo sync`; blocks when the hook itself fails.
-- Commits: subject prefix `claude: `, Co-Authored-By trailer, feature branch, never main.
+- Commits: all go through `/wow:commit` (stale-doc flags, version check, feature branch, message format).
 - Logs and docs: very short, timeless. Record decision + reason, never verdicts ("best"). No line numbers, counts, "currently". Logs are dated history, never edited; reversal = new entry "Replaces <date>". Docs describe current state.
 
 ## Commands
@@ -51,6 +52,7 @@ claude-wow/
 | `/wow:decision-log [text]` | Log text, or extract decisions from chat for approval |
 | `/wow:handoff` | Save session state to a new handoff file |
 | `/wow:pickup` | List recent handoffs, load one, move it to `done/` |
+| `/wow:commit` | Flag stale docs, check version and branch, then commit or give a commit line |
 | `/wow:session-end` | Check for unfinished work before closing session |
 | `/wow:graph` | Set up or refresh graphify for current project |
 | `/wow:radar` | Search for new plugins/MCPs, compare with `RADAR.md`, propose additions |
@@ -73,7 +75,7 @@ Also `/wow:doc-update` (moved from `~/.claude/skills`). Built-ins used: `/code-r
 
 **`/wow:implement`**
 1. Feature branch.
-2. Per stage: `implementer` builds → main session runs check (failure → root cause → cause + fix back to implementer) → commit automatically.
+2. Per stage: `implementer` builds → main session runs check (failure → root cause → cause + fix back to implementer) → commit via `/wow:commit`, without asking.
 3. Review: `/code-review medium` always; `code-reviewer` (Sonnet) too for `ask`/`grill` plans. Main session triages all findings: fix, ask me, or reject with reason. Then `/simplify`.
 4. Docs sync: README, project docs, `CLAUDE.md`, plan status (`/doc-update`).
 5. Test/verify steps for me.

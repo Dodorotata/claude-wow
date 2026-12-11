@@ -28,7 +28,7 @@ For each stage in the plan:
 1. Start the `implementer` agent with the plan path, the stage, the repo's rules, and the check commands.
 2. Run the stage's check yourself. Never report success without passing output.
 3. Failing → find the root cause yourself, then send the implementer the cause and the intended fix, not the raw failure. Repeat.
-4. Passing → commit: `claude: <stage summary>`. Mark the stage done in `plan.md`.
+4. Passing → commit via `/wow:commit` (stage summary). Mark the stage done in `plan.md`.
 
 Plan proves wrong mid-way → stop, explain, and agree the change with the user before continuing. Log the decision.
 
@@ -37,15 +37,15 @@ Plan proves wrong mid-way → stop, explain, and agree the change with the user 
 - Run `/code-review medium` on the branch.
 - Plan mode `ask` or `grill` → also start the `code-reviewer` agent (Sonnet, fresh context) with only the user's original request, the plan path, and the git range.
 - Triage all findings yourself: fix (send cause and fix to the implementer), ask the user (one at a time, with recommendation), or reject with a one-line reason.
-- Rerun the full check. Commit: `claude: review fixes`.
+- Rerun the full check. Commit via `/wow:commit`.
 
 ## 5. Simplify
 
-Run `/simplify` on the branch's changes. Rerun the full check. Commit: `claude: simplify`.
+Run `/simplify` on the branch's changes. Rerun the full check. Commit via `/wow:commit`.
 
 ## 6. Docs
 
-Follow `/wow:doc-update` for the branch's commits. Also update the project's `CLAUDE.md` architecture map if structure changed. Commit: `claude: docs`.
+Follow `/wow:doc-update` for the branch's commits. Also update the project's `CLAUDE.md` architecture map if structure changed. Commit via `/wow:commit`.
 
 ## 7. Hand over
 
