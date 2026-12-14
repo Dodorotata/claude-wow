@@ -29,7 +29,7 @@ Session
 Records
   /wow:decision-log [text]        log a decision, or extract from chat
   /wow:ticket add|update|cleanup  tickets in the project's system
-  /wow:doc-update [all]           docs in line with unpushed commits (all: every doc vs code)
+  /wow:doc-update [all [path]]    docs in line with unpushed commits (all: every doc vs code)
 
 Maintenance
   /wow:radar                      look for new plugins/MCPs

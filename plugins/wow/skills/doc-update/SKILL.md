@@ -1,6 +1,6 @@
 ---
 name: doc-update
-description: Use when the user runs /wow:doc-update, or /wow:commit, /wow:session-end or /wow:implement checks docs, to find and fix documentation made stale by changes. With `all` (or when the user asks to check all docs are up to date), checks every doc against the current code.
+description: Use when the user runs /wow:doc-update, or /wow:commit, /wow:session-end or /wow:implement checks docs, to find and fix documentation made stale by changes. With `all [path]` (or when the user asks to check all docs are up to date), checks every doc, or those for one part of the repo, against the current code.
 model: sonnet
 ---
 
@@ -10,7 +10,8 @@ Docs describe what the code does now. Find every doc the changes made wrong or
 incomplete, and fix only those.
 
 `all` mode: no diff. Every doc is checked against the current code, so staleness
-from any past change is found too.
+from any past change is found too. `all <path>`: only docs under that path, plus
+docs elsewhere that mention code under it.
 
 ## 1. Know the repo's rules first
 
@@ -37,7 +38,7 @@ Run by the user without `all`: unpushed commits.
 Read the full diff of the scope.
 
 `all` mode: skip this step and step 3. Instead, read every doc (as listed in
-step 3), list the claims it makes (names, commands, paths, behaviour, rules),
+step 3; with a path, only the docs in scope), list the claims it makes (names, commands, paths, behaviour, rules),
 and check each against the current code.
 
 ## 3. Find what the changes touch

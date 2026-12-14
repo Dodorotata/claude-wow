@@ -58,7 +58,7 @@ claude-wow/
 | `/wow:graph` | Set up or refresh graphify for current project |
 | `/wow:radar` | Search for new plugins/MCPs, compare with `RADAR.md`, propose additions |
 
-Also `/wow:doc-update [all]`: docs vs unpushed commits; `all` checks every doc against the code. Built-ins used: `/code-review`, `/simplify`.
+Also `/wow:doc-update [all [path]]`: docs vs unpushed commits; `all` checks every doc against the code, `all <path>` only docs under it or mentioning it. Built-ins used: `/code-review`, `/simplify`.
 
 ## How skills connect
 
@@ -76,7 +76,7 @@ Who runs `/wow:doc-update`, and on what:
 | `/wow:commit` | the change being committed |
 | `/wow:session-end` | this session's changes |
 | `/wow:implement` | the branch's commits |
-| me | unpushed commits; `all`: every doc |
+| me | unpushed commits; `all`: every doc; `all <path>`: one part |
 
 ## Flows
 
